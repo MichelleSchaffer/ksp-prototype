@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Knowledge &amp; Search Platform: Try the Prototype (Draft)</title>
+<style>
+  :root {
+    --ink: #1f2933;
+    --muted: #5b6672;
+    --line: #dde2e7;
+    --panel: #f5f7f9;
+    --accent: #1f5f8b;
+    --accent-soft: #e7f1fb;
+    --ok: #1e7b45;
+    --ok-soft: #e5f4e4;
+    --bad: #a3322b;
+    --bad-soft: #fbebeb;
+    --warn-soft: #f9eeda;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--ink);
+    background: #fff;
+    line-height: 1.5;
+  }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 0 20px 48px; }
+  .draft-bar {
+    background: var(--warn-soft);
+    border-bottom: 1px solid #ecd9b5;
+    font-size: 14px;
+    padding: 10px 20px;
+    text-align: center;
+  }
+  header { padding: 36px 0 8px; }
+  h1 { font-size: 28px; line-height: 1.25; margin: 0 0 12px; }
+  h2 { font-size: 20px; margin: 36px 0 12px; padding-top: 20px; border-top: 1px solid var(--line); }
+  h3 { font-size: 16px; margin: 0 0 6px; }
+  p { margin: 0 0 12px; }
+  .lead { font-size: 17px; color: var(--muted); }
+  ul { margin: 0 0 12px; padding-left: 22px; }
+  li { margin-bottom: 6px; }
+
+  .ways { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .card {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 16px 18px;
+    background: #fff;
+  }
+  .card h3 { font-size: 17px; }
+  .card ul { margin-bottom: 0; }
+
+  .step {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-bottom: 12px;
+  }
+  .step-num {
+    display: inline-block;
+    min-width: 58px;
+    font-size: 13px;
+    font-weight: bold;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .step .shows { margin: 6px 0 4px; }
+  .step .who { color: var(--muted); font-size: 14px; margin-bottom: 10px; }
+  .step .note { font-size: 14px; font-style: italic; color: var(--muted); margin: 8px 0 0; }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .placeholder {
+    display: inline-block;
+    font-size: 14px;
+    padding: 6px 12px;
+    border: 1px dashed #b9c2cb;
+    border-radius: 6px;
+    color: var(--muted);
+    background: var(--panel);
+  }
+  .part-label { font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin: 28px 0 6px; }
+  .part-title { font-size: 18px; margin: 0 0 12px; }
+
+  .check {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--panel);
+    padding: 16px 18px;
+    margin-top: 20px;
+  }
+  .check h3 { margin-bottom: 8px; }
+  .check button {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    padding: 8px 16px;
+    border-radius: 6px;
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: #fff;
+    cursor: pointer;
+  }
+  .check button:disabled { opacity: 0.6; cursor: default; }
+  .result { margin-top: 12px; padding: 10px 12px; border-radius: 6px; font-size: 15px; display: none; }
+  .result.ok { display: block; background: var(--ok-soft); color: var(--ok); }
+  .result.bad { display: block; background: var(--bad-soft); color: var(--bad); }
+  .result.info { display: block; background: var(--accent-soft); color: var(--accent); }
+
+  footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+
+  @media (max-width: 640px) {
+    .ways { grid-template-columns: 1fr; }
+    h1 { font-size: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="draft-bar">
+  <strong>Note: This is only a draft for a network test.</strong> Videos and links are not connected yet. If you can read this page, the site works on your network.
+</div>
+
+<div class="wrap">
+
+  <header>
+    <h1>Knowledge &amp; Search Platform: Try the Prototype</h1>
+    <p class="lead">The Knowledge &amp; Search Platform turns raw documents into approved, searchable content that people and AI channels can rely on. This prototype shows key aspects of workflows, e.g. content ingestion and approval, user search, and observability.</p>
+  </header>
+
+  <!-- Connection check: confirms the corporate network can also reach the live system (n8n).
+       Set N8N_BASE below to the production webhook base, e.g. https://<instance>.app.n8n.cloud/webhook
+       If the placeholder is left in, the button only reports that the check isn't set up. Delete this section if not wanted. -->
+  <section class="check" id="connection-check">
+    <h3>Network test: can you reach the live system?</h3>
+    <p>Click the button once. It checks whether your network can reach the system behind the prototype. Nothing is changed.</p>
+    <button type="button" id="check-btn">Run connection check</button>
+    <div class="result" id="check-result" role="status" aria-live="polite"></div>
+  </section>
+
+  <h2>Two Ways to See the System Working: Watch a Video / Try It Yourself</h2>
+  <div class="ways">
+    <div class="card">
+      <h3>Watch a video</h3>
+      <ul>
+        <li>See a video of the end-to-end demo (about 12 min).</li>
+        <li>Each step also has a short video showing how the system works.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Try it yourself</h3>
+      <ul>
+        <li>Steps 2 to 8 give instructions for testing the system.</li>
+        <li><strong>Steps 2 to 4 work best in order:</strong> you'll see search before and after Legal approves new content.</li>
+        <li><strong>Pick the demo user:</strong> you'll act as pretend users in different roles, e.g., a pharmacy advocate, a Legal reviewer, an insurance specialist.</li>
+      </ul>
+    </div>
+  </div>
+  <p style="margin-top:14px;"><span class="placeholder">Full demo video (coming soon)</span></p>
+
+  <h2>Key Points</h2>
+  <ul>
+    <li><strong>Getting error messages at certain steps helps illustrate that the system is working correctly</strong> (e.g., "There's no approved answer for this yet" and "Your role doesn't have access").</li>
+    <li><strong>This is a prototype that only has a small amount of approved content.</strong></li>
+  </ul>
+
+  <h2>The Demo, Step by Step</h2>
+
+  <p class="part-label"></p>
+  <p class="part-title"><strong>Search Only Shows Approved Content</strong></p>
+
+  <div class="step">
+    <h3><span class="step-num">Step 1</span> Watch an author upload a script (video only)</h3>
+    <p class="shows">Watch the video, then go to step 2.</p>
+    <p class="shows">What this shows: the author uploads a script, the platform splits it into units and flags legal wording, and AI suggests a subject and tags for the author to review.</p>
+    <p class="who">You'll watch: Mel Brooks, author</p>
+    <div class="actions"><span class="placeholder">Watch a video (coming soon)</span></div>
+    <p class="note">Step 1 is video only because your corporate network will likely block you from downloading an unfamiliar file from the internet. As a workaround, I've already uploaded the script for you.</p>
+  </div>
+
+  <div class="step">
+    <h3><span class="step-num">Step 2</span> Ask before the script is approved</h3>
+    <p class="shows">What this shows: search won't use content Legal hasn't approved.</p>
+    <p class="who">You'll be: Rashida Jones, Pharmacy advocate</p>
+    <div class="actions"><span class="placeholder">Watch a video (coming soon)</span><span class="placeholder">Try the step yourself (coming soon)</span></div>
+  </div>
+
+  <div class="step">
+    <h3><span class="step-num">Step 3</span> Approve the script as Legal</h3>
+    <p class="shows">What this shows: only Legal can approve, and the approval is recorded.</p>
+    <p class="who">You'll be: Vivian Vance, Legal &amp; Compliance</p>
+    <div class="actions"><span class="placeholder">Watch a video (coming soon)</span><span class="placeholder">Try the step yourself (coming soon)</span></div>
+  </div>
+
+  <div class="step">
+    <h3><span class="step-num">Step 4</span> Ask the same question again</h3>
+    <p class="shows">What this shows: once approved, the content is searchable, with sources and the exact legal wording.</p>
+    <p class="who">You'll be: Rashida Jones, Pharmacy advocate</p>
+    <div class="actions"><span class="placeholder">Watch a video (coming soon)</span><span class="placeholder">Try the step yourself (coming soon)</span></div>
+  </div>
+
+  <p class="part-label"></p>
+  <p class="part-title"><strong>Role-Based Access and Answers</strong></p>
+
+  <div class="step">
+    <h3><span class="step-num">Step 5</span> Same question, two roles</h3>
+    <p class="shows">What this shows: one approved script serves both roles. The legal text is identical; a short note is tailored to each role.</p>
+    <p class="who">You'll be: Amy Poehler (Pharmacy), then Steve Carell (Insurance)</p>
+    <div class="actions"><span class="placeholder">Watch a video (coming soon)</span><span class="placeholder">Try the step yourself (coming soon)</span></div>
+  </div>
+
+  <div class="step">
+    <h3><span class="step-num">Step 6</span> A role without access</h3>
+    <p class="shows">What this shows: users only get content their role is allowed to read.</p>
+    <p class="who">You'll be: Stephen Colbert, a role that can't read scripts</p>
+    <div class="actions"><span class="placeholder">Watch a video (coming soon)</span><span class="placeholder">Try the step yourself (coming soon)</span></div>
+  </div>
+
+  <p class="part-label"></p>
+  <p class="part-title"><strong>Search Governance</strong></p>
+
+  <div class="step">
+    <h3><span class="step-num">Step 7</span> How Search handles an out-of-scope question</h3>
+    <p class="shows">What this shows: search says when a question is outside what it covers, instead of guessing.</p>
+    <p class="who">You'll be: Rashida Jones, Pharmacy advocate</p>
+    <div class="actions"><span class="placeholder">Watch a video (coming soon)</span><span class="placeholder">Try the step yourself (coming soon)</span></div>
+  </div>
+
+  <p class="part-label"></p>
+  <p class="part-title"><strong>Closing Content Gaps</strong></p>
+
+  <div class="step">
+    <h3><span class="step-num">Step 8</span> See the unanswered questions</h3>
+    <p class="shows">What this shows: authors can download every question that went unanswered, with the reason, to find content gaps.</p>
+    <p class="who">You'll be: Mel Brooks, author</p>
+    <div class="actions"><span class="placeholder">Watch a video (coming soon)</span><span class="placeholder">Try the step yourself (coming soon)</span></div>
+  </div>
+
+  <h2>Try Your Own Question</h2>
+  <p>Open Search as Rashida Jones and ask anything about the approved content below. Questions on other topics will (correctly) get "no approved answer" or "outside what I can answer." You can switch users there.</p>
+  <p><strong>Approved content:</strong> Humira prior authorization, Humira starter kit, Rinvoq travel letter, and the [MED] savings card (after step 3).</p>
+  <p><span class="placeholder">Open Search (coming soon)</span></p>
+
+  <footer>
+    Questions or something not working? Contact Michelle Schaffer.
+  </footer>
+
+</div>
+
+<script>
+  // Set this to the production webhook base before uploading, e.g.
+  // "https://yourinstance.app.n8n.cloud/webhook"
+  var N8N_BASE = "https://ksp-prototype.app.n8n.cloud/webhook";
+
+  (function () {
+    var btn = document.getElementById("check-btn");
+    var out = document.getElementById("check-result");
+
+    function show(kind, text) {
+      out.className = "result " + kind;
+      out.textContent = text;
+    }
+
+    btn.addEventListener("click", function () {
+      if (N8N_BASE.indexOf("<instance>") !== -1) {
+        show("info", "The connection check isn't set up yet. The page itself loaded, which is the main test.");
+        return;
+      }
+      btn.disabled = true;
+      show("info", "Checking…");
+      var controller = ("AbortController" in window) ? new AbortController() : null;
+      var timer = setTimeout(function () { if (controller) controller.abort(); }, 20000);
+      fetch(N8N_BASE.replace(/\/$/, "") + "/ksp/users", {
+        method: "GET",
+        cache: "no-store",
+        signal: controller ? controller.signal : undefined
+      }).then(function (res) {
+        clearTimeout(timer);
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      }).then(function (data) {
+        var n = Array.isArray(data) ? data.length : (data && Array.isArray(data.users) ? data.users.length : null);
+        show("ok", "Connected. Your network can reach the live system" + (n ? " (" + n + " demo users found)." : "."));
+      }).catch(function (err) {
+        clearTimeout(timer);
+        show("bad", "Not connected. The page loaded, but your network couldn't reach the live system (" + (err && err.name === "AbortError" ? "timed out" : (err && err.message ? err.message : "blocked")) + "). Please send a screenshot of this message.");
+      }).then(function () {
+        btn.disabled = false;
+      });
+    });
+  })();
+</script>
+</body>
+</html>
