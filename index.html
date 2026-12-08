@@ -57,6 +57,8 @@
   .video h3 { font-size: 17px; margin: 0; }
   .video .len { color: var(--muted); font-size: 13px; white-space: nowrap; }
   .video .takeaway { margin: 6px 0 12px; font-size: 15px; }
+  .video .takeaway ul { margin: 6px 0 0; padding-left: 20px; }
+  .video .takeaway li { margin: 2px 0; }
   video { width: 100%; border-radius: 6px; background: #000; display: block; }
 
   footer { margin-top: 40px; color: var(--muted); font-size: 13px; text-align: center; }
@@ -94,25 +96,32 @@
 
   <div class="video">
     <div class="video-head"><h3>Product Overview</h3></div>
-    <p class="takeaway">The vision, the pain points the platform addresses, and the strategy to achieve it.</p>
+    <p class="takeaway">This overview describes my product vision and the strategies I'll use to achieve it. It outlines critical pain points and the business value of addressing them.</p>
     <video controls preload="metadata" src="videos/KSP-ProductOverview.mp4"></video>
   </div>
 
   <div class="video">
     <div class="video-head"><h3>Prototype Summary</h3></div>
-    <p class="takeaway">The key initial end-to-end functionality the prototype offers across ingestion and extraction, content approval and search, at a limited scope.</p>
+    <p class="takeaway">This summary highlights the initial end-to-end functionality that the prototype offers.</p>
     <video controls preload="metadata" src="videos/KSP-PrototypeSummary.mp4"></video>
   </div>
 
   <div class="video">
     <div class="video-head"><h3>Demo Part 1: Search Only Retrieves Approved, Published Content</h3></div>
-    <p class="takeaway">One medication script (Skyrizi) goes from upload, to a failed search before approval, to Legal approval, to a successful search with citations and exact legal text.</p>
+    <p class="takeaway">This video illustrates that basic functionality across the main workflow stages has been built, at a limited scope and scale. It confirms that before content is approved, it is not yet available to search.</p>
     <video controls preload="metadata" src="videos/KSP-DemoPart1.mp4"></video>
   </div>
 
   <div class="video">
     <div class="video-head"><h3>Demo Part 2: Other Key Functionality</h3></div>
-    <p class="takeaway">Role-based read access, scope guardrails, search logs for content gaps, and role-specific notes on answers.</p>
+    <div class="takeaway">Prototype capabilities shown in this video include:
+      <ul>
+        <li>how search restricts access to content based on user roles</li>
+        <li>how search compares user questions to its system guardrails to flag ones that are out-of-scope</li>
+        <li>how content authors can use search logs to fill content gaps</li>
+        <li>how search provides role-specific custom notes within answers</li>
+      </ul>
+    </div>
     <video controls preload="metadata" src="videos/KSP-DemoPart2.mp4"></video>
   </div>
 
